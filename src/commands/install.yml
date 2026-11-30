@@ -30,9 +30,9 @@ parameters:
       verification and is not recommended.
   version:
     type: string
-    default: "1.52.0"
+    default: "1.57.2"
     description: >
-      Version of Syft to install, such as 1.52.0. A leading "v" is
+      Version of Syft to install, such as 1.57.2. A leading "v" is
       ignored, and environment variables are expanded.
 steps:
   - when:

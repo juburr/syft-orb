@@ -108,7 +108,7 @@ On CircleCI, add the orb and its `syft/generate_sbom` job to a workflow. Copy th
 version: 2.1
 
 orbs:
-  syft: juburr/syft-orb@1.1.2
+  syft: juburr/syft-orb@1.1.3
 
 workflows:
   main:
@@ -146,8 +146,8 @@ jobs:
   sbom:
     runs-on: ubuntu-24.04
     steps:
-      - uses: juburr/syft-orb/actions/install@v1.1.2
-      - uses: juburr/syft-orb/actions/generate_sbom@v1.1.2
+      - uses: juburr/syft-orb/actions/install@v1.1.3
+      - uses: juburr/syft-orb/actions/generate_sbom@v1.1.3
         with:
           source: gcr.io/distroless/static:latest
           output_formats: spdx-json,cyclonedx-json
@@ -157,7 +157,7 @@ jobs:
           path: sboms/
 ```
 
-See [GitHub Actions](#-github-actions) for how the actions map to the orb's commands. For the actions, pin a release tag such as `v1.1.2`.
+See [GitHub Actions](#-github-actions) for how the actions map to the orb's commands. For the actions, pin a release tag such as `v1.1.3`.
 
 > [!TIP]
 > The Quick Start pins an exact release, so the orb only changes when you choose to upgrade. `@1.0` picks up patch releases, and `@1` picks up minor releases too. The orb version badge above and the [Orb Registry](https://circleci.com/developer/orbs/orb/juburr/syft-orb) show the latest release. CircleCI does not accept `@latest`.
@@ -347,7 +347,7 @@ Installs Syft, generates SBOMs in every requested format from a single scan, log
 | `source` | *required* | Package file path, container image, or directory to scan, as for the `generate_sbom` command. Package paths may use wildcards. See [Supported Sources](#-supported-sources). |
 | `output_formats` | `cyclonedx-json,spdx-json` | Comma-separated [output formats](#-output-formats), all generated from a single scan. |
 | `output_dir` | `sboms` | Directory for the SBOMs. |
-| `syft_version` | `1.52.0` | Syft version to install. |
+| `syft_version` | `1.57.2` | Syft version to install. |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `"false"`. See [Checksum Verification](#-checksum-verification). |
 | `scope` | `squashed` | Image layers to catalog: `squashed`, `all-layers` or `deep-squashed`. |
 | `enrich` | `all` | Package metadata enrichment from online sources: `none`, `all`, `golang`, `java`, `javascript`, `python` or `vcpkg`. |
@@ -370,7 +370,7 @@ Installs Syft for Linux on amd64 or arm64, matching the executor's CPU. In the d
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `version` | `1.52.0` | Syft release to install; a leading `v` is ignored. Values that aren't a release version, such as `latest`, are rejected. |
+| `version` | `1.57.2` | Syft release to install; a leading `v` is ignored. Values that aren't a release version, such as `latest`, are rejected. |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `"false"`. See [Checksum Verification](#-checksum-verification). |
 | `caching` | `true` | Cache the Syft download, keyed by version, CPU architecture and home directory. Only verified downloads are cached, and they are verified again when restored. |
 | `install_path` | `$HOME/bin` | Absolute path of the directory to install into, writable without root. Created if needed, and added to `PATH` for later steps when it isn't already on it. A leading `~/` is expanded. |
@@ -417,7 +417,7 @@ Each of the orb's commands has a GitHub Action of the same name. The actions run
 
 The [Quick Start](#-quick-start) shows a complete workflow. How they differ from the orb:
 
-- **Versions.** An action is referenced by the repository's release tag, such as `v1.1.2`, the same tag the orb is published from. There is no moving major tag such as `v1` yet. For the strongest pinning, use the tag's commit SHA: `juburr/syft-orb/actions/generate_sbom@<sha> # v1.1.1`.
+- **Versions.** An action is referenced by the repository's release tag, such as `v1.1.3`, the same tag the orb is published from. There is no moving major tag such as `v1` yet. For the strongest pinning, use the tag's commit SHA: `juburr/syft-orb/actions/generate_sbom@<sha> # v1.1.1`.
 - **No job.** The `syft/generate_sbom` job is CircleCI's: it attaches and persists the workspace around the commands. In a workflow, run the actions as steps, and hand the SBOMs to other jobs with [`actions/upload-artifact`](https://github.com/actions/upload-artifact) and `actions/download-artifact`.
 - **Environment variables.** The orb expands `$NAME` in its string parameters with the CircleCI CLI, which GitHub's runners don't have, so the actions take values as they are. Use GitHub's expressions instead, such as `source: ghcr.io/my-org/my-app:${{ github.sha }}`. A leading `~/` in `install_path` is still the home directory.
 - **`enrich`, `scope` and `pretty`.** CircleCI checks the orb's enums and booleans before any step runs. The actions' inputs are plain strings, which the scripts check before running Syft: `enrich` and `scope` take the values listed above, and `pretty` takes `true` or `false`.
@@ -499,7 +499,7 @@ The table covers the default `version` and earlier releases, back to Syft 0.1.0 
 
 ## 🌐 Network Access
 
-Hosts below were determined from the Syft v1.52.0 source (the orb's default version). The default Syft, GitHub, registry and package-ecosystem endpoints listed use outbound HTTPS (port 443). Endpoints you configure yourself use whatever scheme and port they specify: a custom `GOPROXY` or Syft config URL, git registries declared in `vcpkg-configuration.json` (which may use SSH, e.g. `git@host:org/repo`), and distribution package mirrors (see below, often plain HTTP).
+Hosts below were determined from the Syft v1.57.2 source (the orb's default version). The default Syft, GitHub, registry and package-ecosystem endpoints listed use outbound HTTPS (port 443). Endpoints you configure yourself use whatever scheme and port they specify: a custom `GOPROXY` or Syft config URL, git registries declared in `vcpkg-configuration.json` (which may use SSH, e.g. `git@host:org/repo`), and distribution package mirrors (see below, often plain HTTP).
 
 **Installing Syft** (`syft/install`, also run by the `syft/generate_sbom` job). Skipped on a CircleCI cache hit.
 
