@@ -41,7 +41,7 @@ parameters:
   # Syft Configuration
   syft_version:
     type: string
-    default: "1.52.0"
+    default: "1.57.2"
     description: Syft version to install.
 
   verify_checksums:
